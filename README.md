@@ -70,4 +70,4 @@ npm run deploy
 
 ## Project Status
 
-This is an older Create React App project that has been cleaned up while preserving the original gameplay and UI. The app remains on Create React App intentionally;
+This is an older Create React App project that has been cleaned up while preserving the original gameplay and UI. The app remains on Create React App intentionally.

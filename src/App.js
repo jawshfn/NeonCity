@@ -12,7 +12,8 @@ function App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-      startGameProgression(dispatch);
+    const stopGameProgression = startGameProgression(dispatch);
+    return stopGameProgression;
   }, [dispatch]);
   
   return (

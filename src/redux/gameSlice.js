@@ -2,9 +2,13 @@ import { createSlice } from '@reduxjs/toolkit';
 import { calculateUpgradeCost, calculateHarvestValue } from '../helpers';
 import { buildingNames, managerNames, achievements, buildingImages } from '../constants';
 export function startGameProgression(dispatch) {
-  setInterval(() => {
-      dispatch(updateProgress());
+  dispatch(updateProgress());
+
+  const intervalId = setInterval(() => {
+    dispatch(updateProgress());
   }, 1000);
+
+  return () => clearInterval(intervalId);
 }
 const evaluateCondition = (conditionId, state) => {
   switch (conditionId) {
@@ -92,15 +96,15 @@ const gameSlice = createSlice({
         
         if (upgrade.effect === 'increaseYield') {
           const building = state.buildings.find((p) => p.id === upgrade.buildingId);
-          if(building.level === 9) {
-            building.growthTime /= 2;
-          }
           if (building) {
+            if(building.level === 9) {
+              building.growthTime /= 2;
+            }
             building.count +=1;
             building.level++;
             building.harvestValue = calculateHarvestValue(building.harvestValue, building.level);
+            upgrade.cost = calculateUpgradeCost(upgrade.cost, building.level);
           }
-          upgrade.cost = calculateUpgradeCost(upgrade.cost, building.level);
         }
         state.achievements.forEach(achievement => {
           if (!achievement.isAchieved && evaluateCondition(achievement.condition, state)) {
@@ -123,9 +127,6 @@ const gameSlice = createSlice({
     hireManager: (state, action) => {
       const manager = state.managers.find((m) => m.id === action.payload);
     
-      if(state.currency >= manager.cost) {
-        
-      }
       if (!manager.isHired && state.currency >= manager.cost) {
         state.currency -= manager.cost;
         state.currency = Math.floor(state.currency);

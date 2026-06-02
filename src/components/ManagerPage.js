@@ -13,36 +13,35 @@ function ManagerPage({ onHire }) {
     if (onHire) onHire(managerId);
   };
 
-return (
-  <div>
-    <div className="manager-page">
-      <h1>Neon City</h1>
-      <nav>
-        <Link to="/game">Home</Link>
-        <Link to="/achievements">Achievements</Link>
-        <Link to="/managers">Managers</Link>
-        
-      </nav>
-      <div className="currency-container">
-        <CurrencyDisplay />
+  return (
+    <div>
+      <div className="manager-page">
+        <h1>Neon City</h1>
+        <nav>
+          <Link to="/game">Home</Link>
+          <Link to="/achievements">Achievements</Link>
+          <Link to="/managers">Managers</Link>
+        </nav>
+        <div className="currency-container">
+          <CurrencyDisplay />
+        </div>
+        <h1>Managers</h1>
+        <div className="managers-container">
+          {managers.map((manager) => (
+            <div className="manager-container" key={manager.id}>
+              <p className="manager-name">{manager.name}</p>
+              <button
+                onClick={() => handleHire(manager.id)}
+                className="hire-button"
+                disabled={manager.isHired}
+              >
+                {manager.isHired ? "Already Hired" : "Hire"}
+              </button>
+              <p className="manager-cost">Cost: {manager.cost}</p>
+            </div>
+          ))}
+        </div>
       </div>
-      <h1>Managers</h1>
-      <div className="managers-container">
-        {managers.map((manager) => (
-          <div className="manager-container" key={manager.id}>
-    <p className="manager-name">{manager.name}</p>
-    <button 
-        onClick={() => handleHire(manager.id)} 
-        className="hire-button"
-        disabled={manager.isHired}
-    >
-        {manager.isHired ? "Already Hired" : "Hire"}
-    </button>
-    <p className="manager-cost">Cost: {manager.cost}</p>
-</div>
-        ))}
-      </div>
-    </div>
     </div>
   );
 }
