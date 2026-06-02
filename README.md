@@ -6,21 +6,17 @@ This repository has been cleaned up so the React app lives at the project root.
 
 ## Screenshots
 
-Screenshots are not included yet. Add portfolio screenshots to `public/screenshots` using these filenames:
+### Start Screen
+![Start Screen](public/screenshots/start-screen.png)
 
-- `start-screen.png` - the opening tap-to-start screen
-- `city-view.png` - the main building/currency view
-- `achievements.png` - the achievements page
-- `managers.png` - the managers page
+### City View
+![City View](public/screenshots/city-view.png)
 
-Once screenshots are added, they can be displayed here:
-
-```md
-![Start screen](public/screenshots/start-screen.png)
-![City view](public/screenshots/city-view.png)
+### Achievements
 ![Achievements](public/screenshots/achievements.png)
+
+### Managers
 ![Managers](public/screenshots/managers.png)
-```
 
 ## Features
 
