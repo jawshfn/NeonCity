@@ -1,24 +1,21 @@
-// src/components/MainContent.js
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom'; // Import useLocation
+import { Link, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Building from './Building';
 import CurrencyDisplay from './CurrencyDisplay';
-import {formatNumber} from '../util/formatNumber';
-import '../styles/MainContent.css'; // Importing CSS
+import '../styles/MainContent.css';
 
 
 function MainApp() {
 
-  const { currency, buildings, upgrades } = useSelector((state) => state.game);
-  const location = useLocation(); // Get the current location
+  const { buildings, upgrades } = useSelector((state) => state.game);
+  const location = useLocation();
 
   return (
     <div>
       <h1>Neon City</h1>
       {location.pathname !== '/' && (
         <nav>
-        <Link to="/game">Home</Link> {/* Updated Link */}
+        <Link to="/game">Home</Link>
         <Link to="/achievements">Achievements</Link>
         <Link to="/managers">Managers</Link>
         
@@ -26,7 +23,7 @@ function MainApp() {
       )}
       <div className="currency-container">
       {location.pathname !== '/' && (
-        <CurrencyDisplay currency={formatNumber(currency)} /> // Use the new component
+        <CurrencyDisplay />
       )}
       </div>
       <div className="game-container">

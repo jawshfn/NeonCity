@@ -1,11 +1,10 @@
-// src/redux/gameSlice.js
 import { createSlice } from '@reduxjs/toolkit';
 import { calculateUpgradeCost, calculateHarvestValue } from '../helpers';
 import { buildingNames, managerNames, achievements, buildingImages } from '../constants';
 export function startGameProgression(dispatch) {
   setInterval(() => {
       dispatch(updateProgress());
-  }, 1000);  // Every second
+  }, 1000);
 }
 const evaluateCondition = (conditionId, state) => {
   switch (conditionId) {
@@ -39,7 +38,6 @@ const gameSlice = createSlice({
     currency: 5000,
     achievements: achievements,
     buildings: (() => {
-      // Return the buildings array with specific names
       return buildingNames.map((name, index) => ({
         id: index + 1,
         name: name,
@@ -55,7 +53,6 @@ const gameSlice = createSlice({
     })(),
     upgrades: [
       {  id: 1, name: 'Upgrade for Neon Kiosk', cost: 50, effect: 'increaseYield', value: 20, buildingId: 1 },
-      // Each subsequent upgrade has a 50% increase in cost
       ...Array(25).fill().map((_, index) => ({
         id: index + 2,
         name: `Upgrade for Building ${index + 2}`,
@@ -103,13 +100,11 @@ const gameSlice = createSlice({
             building.level++;
             building.harvestValue = calculateHarvestValue(building.harvestValue, building.level);
           }
-          upgrade.cost = calculateUpgradeCost(upgrade.cost, building.level); // Use helper function
+          upgrade.cost = calculateUpgradeCost(upgrade.cost, building.level);
         }
         state.achievements.forEach(achievement => {
           if (!achievement.isAchieved && evaluateCondition(achievement.condition, state)) {
             achievement.isAchieved = true;
-            // You can also add the reward logic here or keep it separate
-            // ... handle other reward types
           }
         });
         
@@ -122,14 +117,12 @@ const gameSlice = createSlice({
           if (achievement.reward.type === "currency") {
               state.currency += achievement.reward.amount;
           }
-          // ... handle other reward types
           achievement.isClaimed = true;
       }
   },
     hireManager: (state, action) => {
       const manager = state.managers.find((m) => m.id === action.payload);
     
-    // Ensure the manager exists, is not already hired, and the player has enough currency
       if(state.currency >= manager.cost) {
         
       }
@@ -138,14 +131,12 @@ const gameSlice = createSlice({
         state.currency = Math.floor(state.currency);
         manager.isHired = true;
 
-        // Optionally: Mark the associated building as having a hired manager
         const building = state.buildings.find((p) => p.id === manager.buildingId);
         if (building) {
             building.hasManager = true;
         }
     }},
     updateProgress: (state) => {
-        // Calculating progress based on elapsed time since last updated
         const currentTime = Date.now();
         state.buildings.forEach(building => {
           if(building && building.level > 0) {
@@ -167,8 +158,6 @@ const gameSlice = createSlice({
         state.achievements.forEach(achievement => {
           if (!achievement.isAchieved && evaluateCondition(achievement.condition, state)) {
             achievement.isAchieved = true;
-            // You can also add the reward logic here or keep it separate
-            // ... handle other reward types
           }
         });
       },

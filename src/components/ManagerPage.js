@@ -1,16 +1,12 @@
-// src/components/ManagerPage.js
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { hireManager } from '../redux/gameSlice';
-import '../styles/ManagerPage.css'; // Importing CSS
-import { formatNumber } from '../util/formatNumber';
 import '../styles/ManagerPage.css';
 import CurrencyDisplay from './CurrencyDisplay';
 
 function ManagerPage({ onHire }) {
   const dispatch = useDispatch();
-  const { currency, managers } = useSelector((state) => state.game);
+  const { managers } = useSelector((state) => state.game);
 
   const handleHire = (managerId) => {
     dispatch(hireManager(managerId));
@@ -22,15 +18,13 @@ return (
     <div className="manager-page">
       <h1>Neon City</h1>
       <nav>
-        <Link to="/game">Home</Link> {/* Updated Link */}
+        <Link to="/game">Home</Link>
         <Link to="/achievements">Achievements</Link>
         <Link to="/managers">Managers</Link>
         
       </nav>
       <div className="currency-container">
-      {(
-        <CurrencyDisplay currency={formatNumber(currency)} /> // Use the new component
-      )}
+        <CurrencyDisplay />
       </div>
       <h1>Managers</h1>
       <div className="managers-container">

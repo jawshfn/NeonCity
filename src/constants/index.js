@@ -1,4 +1,3 @@
-// src/constants/index.js
 export const LEVEL_MULTIPLIER = 0.1;
 export const UPGRADE_COST_MULTIPLIER = 1.1;
 export const MILESTONE_LEVELS = [25, 50, 100];
@@ -150,5 +149,4 @@ export const achievements = [
     isAchieved: false,
     isClaimed: false
   },
-  // ... (you can add more achievements here)
 ];

@@ -1,4 +1,3 @@
-// src/helpers/index.js
 import { LEVEL_MULTIPLIER, UPGRADE_COST_MULTIPLIER } from "../constants";
 
 export const calculateUpgradeCost = (baseValue, level) => Math.ceil(baseValue * Math.pow(UPGRADE_COST_MULTIPLIER, level));

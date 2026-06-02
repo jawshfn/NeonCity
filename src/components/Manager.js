@@ -1,8 +1,4 @@
-// src/components/Manager.js
-import React from 'react';
-import '../styles/Manager.css'; // Importing CSS
-
-function Manager({ id, name, cost, onHire, buildingId }) {
+function Manager({ name, cost, onHire }) {
   return (
     <div className="manager">
       <h4>{name}</h4>

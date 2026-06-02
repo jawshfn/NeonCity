@@ -1,5 +1,3 @@
-// src/components/ProgressBar.js
-import React from 'react';
 import '../styles/ProgressBar.css';
 
 function ProgressBar({ progress, max }) {

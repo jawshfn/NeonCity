@@ -1,5 +1,3 @@
-// src/components/StartScreen.js
-import React from 'react';
 import { gsap } from "gsap";
 import '../styles/StartScreen.css';
 import { useNavigate } from 'react-router-dom';

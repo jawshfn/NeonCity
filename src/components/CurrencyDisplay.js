@@ -1,4 +1,4 @@
-import { useSelector } from "react-redux";// src/components/CurrencyDisplay.js
+import { useSelector } from "react-redux";
 import { formatNumber } from "../util/formatNumber";
 function CurrencyDisplay() {
   const currency = useSelector(state => state.game.currency);

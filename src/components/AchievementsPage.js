@@ -1,16 +1,14 @@
-import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import '../styles/AchievementsPage.css'; // Assuming you'll have a corresponding CSS file
+import '../styles/AchievementsPage.css';
 import { Link, useLocation } from 'react-router-dom';
 import CurrencyDisplay from './CurrencyDisplay';
 import {formatNumber} from '../util/formatNumber';
 import { claimAchievementReward } from '../redux/gameSlice';
 
 const AchievementsPage = () => {
-    const { currency } = useSelector((state) => state.game);
     const achievements = useSelector(state => state.game.achievements);
     const dispatch = useDispatch();
-    const location = useLocation(); // Get the current location
+    const location = useLocation();
 
     return (
         <div>
@@ -18,14 +16,14 @@ const AchievementsPage = () => {
         <h1>Neon City</h1>
         {location.pathname !== '/' && (
         <nav>
-        <Link to="/game">Home</Link> {/* Updated Link */}
+        <Link to="/game">Home</Link>
         <Link to="/achievements">Achievements</Link>
         <Link to="/managers">Managers</Link>
         </nav>
       )}
       <div className="currency-container">
       {location.pathname !== '/' && (
-        <CurrencyDisplay currency={formatNumber(currency)} /> // Use the new component
+        <CurrencyDisplay />
       )} </div>
         <div className="achievements-container">
             {achievements.map(achievement => (
