@@ -1,14 +1,13 @@
 {
   "files": {
-    "main.css": "/NeonCity/static/css/main.cf66e254.css",
-    "main.js": "/NeonCity/static/js/main.4921c351.js",
-    "static/media/neon-city5.png": "/NeonCity/static/media/neon-city5.21bee6504fc52d25b9bd.png",
+    "main.css": "/NeonCity/static/css/main.a24b2f93.css",
+    "main.js": "/NeonCity/static/js/main.78cde0de.js",
     "index.html": "/NeonCity/index.html",
-    "main.cf66e254.css.map": "/NeonCity/static/css/main.cf66e254.css.map",
-    "main.4921c351.js.map": "/NeonCity/static/js/main.4921c351.js.map"
+    "main.a24b2f93.css.map": "/NeonCity/static/css/main.a24b2f93.css.map",
+    "main.78cde0de.js.map": "/NeonCity/static/js/main.78cde0de.js.map"
   },
   "entrypoints": [
-    "static/css/main.cf66e254.css",
-    "static/js/main.4921c351.js"
+    "static/css/main.a24b2f93.css",
+    "static/js/main.78cde0de.js"
   ]
 }
