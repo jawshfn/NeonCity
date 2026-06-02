@@ -57,7 +57,9 @@ export const managerNames = [ "Kara the Kiosk Keeper",
 export const buildingImages = ['kiosk.png', 'cafe.png', 'arcade.png', 'diner.png', 
 'laundromat.png', 'boutique.png', 'bookstore.png', 'theater.png', 'art-gallery.png',
  'tech-hub.png', 'hotel.png', 'skating-rink.png', 'gym.png', 'marketplace.png', 
- 'condominium.png', 'music-club.png', 'aquarium.png'];
+ 'condominium.png', 'neon-city3.png', 'neon-city4.png', 'neon-city5.png',
+ 'neon-city3.png', 'neon-city4.png', 'neon-city5.png', 'neon-city3.png',
+ 'neon-city4.png', 'neon-city5.png', 'neon-city3.png'];
 export const achievements = [
   {
     id: 1,

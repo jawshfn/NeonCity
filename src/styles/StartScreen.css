@@ -1,6 +1,5 @@
 /* src/styles/StartScreen.css */
 .start-screen {
-  background-image: url('/public/images/neon-city5.png'); /* Replace 'your_image_filename.jpg' with your actual filename */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

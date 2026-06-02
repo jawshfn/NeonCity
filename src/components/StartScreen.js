@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 
 function StartScreen() {
   const navigate = useNavigate();
+  const backgroundImage = `${process.env.PUBLIC_URL}/images/neon-city5.png`;
+
   function handleStartClick() {
     gsap.to(".start-screen", {
       duration: 0.5,
@@ -16,8 +18,11 @@ function StartScreen() {
   }
 
   return (
-    <div onClick={handleStartClick} className="start-screen">
-      <title>Neon City</title>
+    <div
+      onClick={handleStartClick}
+      className="start-screen"
+      style={{ backgroundImage: `url(${backgroundImage})` }}
+    >
      <h1>Tap to Start</h1> 
       
     </div>
