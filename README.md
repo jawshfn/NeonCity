@@ -7,16 +7,31 @@ This repository has been cleaned up so the React app lives at the project root.
 ## Screenshots
 
 ### Start Screen
-![Start Screen](public/screenshots/start-screen.png)
 
-### City View
-![City View](public/screenshots/city-view.png)
+<p align="center">
+  <img src="public/screenshots/start-screen.png" alt="Neon City start screen" width="700">
+</p>
 
-### Achievements
-![Achievements](public/screenshots/achievements.png)
+### Gameplay Views
 
-### Managers
-![Managers](public/screenshots/managers.png)
+<table>
+  <tr>
+    <td align="center">
+      <strong>City View</strong><br>
+      <img src="public/screenshots/city-view.png" alt="Neon City city view" width="400">
+    </td>
+    <td align="center">
+      <strong>Achievements</strong><br>
+      <img src="public/screenshots/achievements.png" alt="Neon City achievements page" width="400">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <strong>Managers</strong><br>
+      <img src="public/screenshots/managers.png" alt="Neon City managers page" width="400">
+    </td>
+  </tr>
+</table>
 
 ## Features
 
