@@ -2,7 +2,9 @@
 
 Neon City is a neon-themed incremental city-building game built with React. Players purchase buildings, collect currency, unlock achievements, and hire managers to automate progress.
 
-This repository has been cleaned up so the React app lives at the project root.
+## Live Demo
+
+Play Neon City here: https://jawshfn.github.io/NeonCity
 
 ## Screenshots
 
